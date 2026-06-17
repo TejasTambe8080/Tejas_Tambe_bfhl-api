@@ -1,20 +1,16 @@
 spring:
   application:
     name: bfhl-api
-  
+
 server:
-  port: 8080
-  servlet:
-    context-path: /api/v1
+  # Render injects the port via the PORT env var; default to 8080 locally.
+  port: ${PORT:8080}
+  # NOTE: do NOT set servlet.context-path here. The controller already maps
+  # @RequestMapping("/api/v1"), so a context-path of /api/v1 would double the
+  # prefix to /api/v1/api/v1/** and make the documented endpoints unreachable.
 
 logging:
   level:
     com.tejas.bfhl_api: DEBUG
+    org.springframework.web: INFO
     org.springframework: INFO
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
-    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
-  file:
-    name: logs/bfhl-api.log
-    max-size: 10MB
-    max-history: 7
